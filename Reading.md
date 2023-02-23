@@ -42,8 +42,7 @@ Func<IAsyncApiAny, IAsyncApiExtension> isRequiredExtensionParser = (any) =>
         var hasValue = (value["hasValue"] as AsyncApiBoolean).Value;
         if (hasValue)
         {
-        return new AsyncApiString(((AsyncApiString)value["myValue"]).Value);
-
+            return new AsyncApiString(((AsyncApiString)value["myValue"]).Value);
         }
     }
     
