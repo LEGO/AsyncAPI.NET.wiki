@@ -1,6 +1,6 @@
 The AsyncApiReader is a component in your .NET library that can be used to deserialize AsyncAPI specifications from either JSON or YAML formats. The deserialized AsyncAPI document can then be manipulated in memory as a C# object.
 
-## Basic usage
+# Basic usage
 To use any of the AsyncApiReaders, you first need to create an instance. 
 
 There are 3 types of readers, which all have the same API
