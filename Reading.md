@@ -27,14 +27,14 @@ var reader = new AsyncApiStringReader(settings);
 ## Diagnostics
 Diagnostics will contain any errors and warnings that reading has encountered, be that during deserialization or validation.
 
-## Settings
+# Settings
 The settings object holds a few different settings that can be applied.
 
-### ReferenceResolution
+## ReferenceResolution
 You can use `ReferenceResolutionSetting.DoNotResolveReferences` to enforce not resolving references during deserialization.
 For more information see [Reference Resolution](https://github.com/LEGO/AsyncAPI.NET/wiki/Reference-Resolution)
 
-### Extension parsers
+## Extension parsers
 Extension parsers enable you to transform extensions, in any way you want.
 See example below.
 
@@ -62,7 +62,7 @@ var settings = new AsyncApiReaderSettings
 };
 ```
 
-### ValidationRules
+## ValidationRules
 Validation Rules can be added, to validate parts of the specification during reading, any errors/warnings will be pushed to the Diagnostics output of the reader.
 
 as an example we could have the following validation rule for a License
