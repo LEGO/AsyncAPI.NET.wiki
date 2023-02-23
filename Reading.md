@@ -28,7 +28,7 @@ var reader = new AsyncApiStringReader(settings);
 When calling `.Read()` the reader will output any and all Diagnostics errors and warnings.
 These can be both from Serialization errors/warnings (if the specification is not proper json/yaml) or from validation errors/warnings
 
-All diagnostic messages will contain a pointer to what failed, see example under [ValidationRules]()
+All diagnostic messages will contain a pointer to what failed, see example under [ValidationRules](#ValidationRules)
 
 # Settings
 The settings object holds a few different settings that can be applied.
