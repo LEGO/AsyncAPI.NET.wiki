@@ -16,9 +16,6 @@ var reader = new AsyncApiStringReader();
 var doc = reader.Read(yaml, out var diagnostic);
 ```
 
-### Diagnostics
-Diagnostics will contain any errors and warnings that reading has encountered, be that during deserialization or validation.
-
 You can override default reader settings by passing in an AsyncApiReaderSettings object.
 
 or overriding settings
@@ -26,6 +23,10 @@ or overriding settings
 var settings = new AsyncApiReaderSettings();
 var reader = new AsyncApiStringReader(settings);
 ```
+
+## Diagnostics
+Diagnostics will contain any errors and warnings that reading has encountered, be that during deserialization or validation.
+
 ## Settings
 The settings object holds a few different settings that can be applied.
 
