@@ -13,7 +13,7 @@ There are 4 types of bindings and thus 4 abstract classes that can be implemente
 The steps to create a custom binding
 1. Reference the bindings package through NuGet.
 2. Create your binding (in your own codebase)
-```csharp
+``` csharp
 public class FooBinding : ChannelBinding<FooBinding>
 {
     public string Foo { get; set; }
@@ -103,7 +103,7 @@ servers:
 
 We need to specifically add binding-support to the reader, through `AsyncApiReaderSettings`
 Note there are some nifty helpers in the `BindingsCollection` class, that helps add collections of bindings (or All), but individual bindings can also be added. 
-```
+``` sharp
 var settings = new AsyncApiReaderSettings();
 settings.Bindings.AddRange(BindingsCollection.Pulsar); // Pulsar Server and Channel bindings
 var reader = new AsyncApiStringReader(settings);
