@@ -103,7 +103,7 @@ servers:
 
 We need to specifically add binding-support to the reader, through `AsyncApiReaderSettings`
 Note there are some nifty helpers in the `BindingsCollection` class, that helps add collections of bindings (or All), but individual bindings can also be added. 
-``` sharp
+``` csharp
 var settings = new AsyncApiReaderSettings();
 settings.Bindings.AddRange(BindingsCollection.Pulsar); // Pulsar Server and Channel bindings
 var reader = new AsyncApiStringReader(settings);
