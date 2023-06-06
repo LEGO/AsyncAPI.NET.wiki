@@ -1,47 +1,6 @@
 # Overview
 Bindings exists in their own package. <Link here>
 
-# Custom Bindings
-There are 4 types of bindings and thus 4 abstract classes that can be implemented;
-1. `ServerBinding<T>`
-2. `ChannelBinding<T>`
-3. `OperationBinding<T>`
-4. `MessageBinding<T>`
-
-`T` must be the same type as the class that implements it.
-
-The steps to create a custom binding
-1. Reference the bindings package through NuGet.
-2. Create your binding (in your own codebase)
-``` csharp
-public class FooBinding : ChannelBinding<FooBinding>
-{
-    public string Foo { get; set; }
-    public string Bar { get; set; }
-
-    public override string BindingKey => "foo";
-
-    protected override FixedFieldMap<FooBinding> FixedFieldMap => new FixedFieldMap<FooBinding>()
-    {
-        { "bindingVersion", (a, n) => { a.BindingVersion = n.GetScalarValue(); } },
-        { "foo", (a, n) => { a.Foo = n.GetScalarValue(); } },
-        { "bar", (a, n) => { a.Bar = n.GetScalarValue(); } },
-    };
-
-    public override void SerializeProperties(IAsyncApiWriter writer)
-    {
-        writer.WriteStartObject();
-        writer.WriteRequiredProperty("foo", this.Foo);
-        writer.WriteRequiredProperty("bar", this.Bar);
-        writer.WriteOptionalProperty(AsyncApiConstants.BindingVersion, this.BindingVersion);
-        writer.WriteExtensions(this.Extensions);
-        writer.WriteEndObject();
-    }
-}
-```
-3. Follow the same steps as in Reading or Writing below.
-**Note. For Writing; you must explicitly add the custom bindings to the ReaderSettings.**
-
 # Writing
 Writing is exceedingly simply for bindings.
 Simply reference the binding and write. There is no need to do anything special
@@ -111,3 +70,44 @@ var deserialized = reader.Read(yaml, out var diagnostic);
 ```
 
 The above will deserialize the binding correctly.
+
+# Custom Bindings
+There are 4 types of bindings and thus 4 abstract classes that can be implemented;
+1. `ServerBinding<T>`
+2. `ChannelBinding<T>`
+3. `OperationBinding<T>`
+4. `MessageBinding<T>`
+
+`T` must be the same type as the class that implements it.
+
+The steps to create a custom binding
+1. Reference the bindings package through NuGet.
+2. Create your binding (in your own codebase)
+``` csharp
+public class FooBinding : ChannelBinding<FooBinding>
+{
+    public string Foo { get; set; }
+    public string Bar { get; set; }
+
+    public override string BindingKey => "foo";
+
+    protected override FixedFieldMap<FooBinding> FixedFieldMap => new FixedFieldMap<FooBinding>()
+    {
+        { "bindingVersion", (a, n) => { a.BindingVersion = n.GetScalarValue(); } },
+        { "foo", (a, n) => { a.Foo = n.GetScalarValue(); } },
+        { "bar", (a, n) => { a.Bar = n.GetScalarValue(); } },
+    };
+
+    public override void SerializeProperties(IAsyncApiWriter writer)
+    {
+        writer.WriteStartObject();
+        writer.WriteRequiredProperty("foo", this.Foo);
+        writer.WriteRequiredProperty("bar", this.Bar);
+        writer.WriteOptionalProperty(AsyncApiConstants.BindingVersion, this.BindingVersion);
+        writer.WriteExtensions(this.Extensions);
+        writer.WriteEndObject();
+    }
+}
+```
+3. Follow the same steps as in Reading or Writing above.
+**Note. For Writing; you must explicitly add the custom bindings to the ReaderSettings.**
