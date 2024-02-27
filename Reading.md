@@ -77,6 +77,8 @@ var settings = new AsyncApiReaderSettings
 };
 ```
 ```csharp
+var reader = new AsyncApiStringReader(settings);
+var doc = reader.Read(yaml, out var diagnostic);
 Assert.AreEqual(AsyncApiAny.FromExtensionOrDefault<int>(doc.Channels["workspace"].Extensions["x-someValue"]), 1234); // True
 ```
 ## ValidationRules
