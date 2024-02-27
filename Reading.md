@@ -40,6 +40,19 @@ For more information see [Reference Resolution](https://github.com/LEGO/AsyncAPI
 ## Extension parsers
 Extension parsers enable you to transform extensions, in any way you want.
 See example below.
+```yaml
+asyncapi: 2.3.0
+info:
+  title: test
+  version: 1.0.0
+  contact:  
+    name: API Support
+    url: https://www.example.com/support
+    email: support@example.com
+channels:
+  workspace:
+    x-someValue: onetwothreefour
+```
 
 ``` csharp
 Func<AsyncApiAny, IAsyncApiExtension> valueExtensionParser = (any) =>
@@ -59,7 +72,7 @@ var settings = new AsyncApiReaderSettings
 {
     ExtensionParsers = new Dictionary<string, Func<AsyncApiAny, IAsyncApiExtension>>
     {
-        { extensionName, valueExtensionParser },
+        { "x-someValue", valueExtensionParser },
     },
 };
 ```
