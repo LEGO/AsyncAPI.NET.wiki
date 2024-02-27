@@ -42,26 +42,25 @@ Extension parsers enable you to transform extensions, in any way you want.
 See example below.
 
 ``` csharp
-Func<IAsyncApiAny, IAsyncApiExtension> isRequiredExtensionParser = (any) => 
+Func<AsyncApiAny, IAsyncApiExtension> valueExtensionParser = (any) =>
 {
-    if (any.AnyType == AnyType.Object && any is AsyncApiObject value)
+    if (any.TryGetValue<string>(out var value))
     {
-        var hasValue = (value["hasValue"] as AsyncApiBoolean).Value;
-        if (hasValue)
+        if (value == "onetwothreefour")
         {
-            return new AsyncApiString(((AsyncApiString)value["myValue"]).Value);
+            return new AsyncApiAny(1234);
         }
     }
-    
-    return new AsyncApiString("No value provided");
+
+    return new AsyncApiAny("No value provided");
 };
 
 var settings = new AsyncApiReaderSettings
 {
-    ExtensionParsers = new Dictionary<string, Func<IAsyncApiAny, IAsyncApiExtension>>
+    ExtensionParsers = new Dictionary<string, Func<AsyncApiAny, IAsyncApiExtension>>
     {
-        { "x-isrequired", isRequiredExtensionParser }
-    }
+        { extensionName, valueExtensionParser },
+    },
 };
 ```
 
