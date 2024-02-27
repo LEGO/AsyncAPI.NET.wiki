@@ -76,7 +76,9 @@ var settings = new AsyncApiReaderSettings
     },
 };
 ```
-
+```csharp
+Assert.AreEqual(AsyncApiAny.FromExtensionOrDefault<int>(doc.Channels["workspace"].Extensions[extensionName]), 1234); // True
+```
 ## ValidationRules
 Validation Rules can be added, to validate parts of the specification during reading, any errors/warnings will be pushed to the Diagnostics output of the reader.
 
