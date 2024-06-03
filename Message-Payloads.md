@@ -2,6 +2,8 @@ AsyncAPI supports 2 types of message payloads
 1. [Schema Object](https://v2.asyncapi.com/docs/reference/specification/v2.6.0#schemaObject)
 2. [Avro 1.9.0](https://avro.apache.org/docs/1.9.0/spec.html#schemas)
 
+The payload types are `AsyncApiSchemaPayload` and `AsyncApiAvroSchemaPayload` respectively
+
 ## Schema Object
 ### Usage
 ```csharp
@@ -58,6 +60,9 @@ new AsyncApiSchema()
 };
 ```
 ## Avro
+
+Due to the nature of the avro, the payload type has a helper method `bool TryGetAs<T>(out T schema)` to make the casting logic slightly easier on you.
+
 The Avro types are implemented through a common base class `AvroSchema`
 As avro supports adding custom properties to the schemas as "metadata", these when deserialized, will be added to the `Metadata` Dictionary which exists on all implemented Avro types
 
