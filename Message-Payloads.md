@@ -75,6 +75,7 @@ Supported types:
 * Array
 * Primitive
 * Field
+
 Note, all above types are prefixed "Avro" within the dotnet classes.
 
 ### Usage
